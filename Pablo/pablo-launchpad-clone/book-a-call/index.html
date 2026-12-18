@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Call – Strategiegespräch buchen</title>
+  <link rel="stylesheet" href="/funnel-assets/funnel.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><a class="logo" href="/lead-magnet/">DEIN BRAND</a></header>
+
+    <section class="center" style="padding-top:24px">
+      <span class="pill">Wie wir <span class="ph" style="color:var(--green)">[Ergebnis]</span> aufgebaut haben</span>
+      <h1>Lerne und setze das exakte Wachstums-Playbook um, das wir bei <span class="ph">[Dein Brand]</span> nutzen</h1>
+      <p class="lead">Du brauchst keine teuren Tools. Du brauchst keine riesige Reichweite.<br>Du brauchst ein klares System, das funktioniert.</p>
+
+      <p class="step" style="margin-top:36px"><b>Schritt 1 von 2:</b> Video ansehen</p>
+      <div class="video" style="margin-top:14px"><div class="play" aria-label="Video abspielen"></div><span class="cap">Video hier einfügen</span></div>
+    </section>
+
+    <section class="center arc">
+      <p class="step"><b>Schritt 2 von 2:</b> Sprich mit meinem Team</p>
+      <h2 style="margin-top:10px">Ich und mein Team helfen dir 1:1</h2>
+      <p class="muted">Buche nur einen Termin, wenn du bereits ein laufendes Business hast. Alle anderen Anfragen werden abgesagt.</p>
+      <ul class="checks">
+        <li>Erfahre, wie du dein Business auf das nächste Level bringst, ohne mehr Stunden zu arbeiten</li>
+        <li>Die genauen Methoden, die wir nutzen, um planbar neue Kunden zu gewinnen</li>
+        <li>Finde den besten Weg für dein Business: mehr Umsatz, bessere Marge, mehr Freiheit</li>
+      </ul>
+
+      <div class="card cal" id="cal">
+        <div class="info">
+          <p class="small">Dein Brand</p>
+          <h3 style="margin-top:6px">Strategiegespräch</h3>
+          <p class="small">⏱ 30 Min.</p>
+          <p class="small">📹 Videocall</p>
+          <p class="small">Bitte nimm dir Zeit und sei pünktlich. Wir bereiten uns auf dein Gespräch vor.</p>
+        </div>
+        <div>
+          <div class="cal-head">
+            <button type="button" id="prev" aria-label="Vorheriger Monat">‹</button>
+            <b id="month"></b>
+            <button type="button" id="next" aria-label="Nächster Monat">›</button>
+          </div>
+          <div class="days" id="days"></div>
+        </div>
+        <div class="slots" id="slots"><p class="small">Wähle einen Tag</p></div>
+        <div class="cal-done" id="done">
+          <h3>✓ Termin vorgemerkt</h3>
+          <p class="muted" id="done-text" style="margin-top:8px"></p>
+          <p class="small" style="margin-top:8px">Hier später echtes Buchungstool (z. B. Calendly) einbinden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="center" style="padding-top:24px">
+      <h2>Einige der großartigen Gründer,<br>mit denen ich gearbeitet habe</h2>
+      <p class="muted">Ich habe bereits Unternehmern von <span class="ph">[Umsatz A]</span> bis <span class="ph">[Umsatz B]</span> beim Wachstum geholfen.</p>
+      <div class="grid3">
+        <div class="card quote"><p>„Platzhalter für ein echtes Kundenzitat. Was hat sich durch die Zusammenarbeit verändert?“</p><div class="who"><div class="avatar"></div><div><b>[Name]</b><span>[Firma]</span></div></div></div>
+        <div class="card quote"><p>„Platzhalter für ein echtes Kundenzitat. Welches konkrete Ergebnis wurde erreicht?“</p><div class="who"><div class="avatar"></div><div><b>[Name]</b><span>[Firma]</span></div></div></div>
+        <div class="card quote"><p>„Platzhalter für ein echtes Kundenzitat. Warum würde die Person es weiterempfehlen?“</p><div class="who"><div class="avatar"></div><div><b>[Name]</b><span>[Firma]</span></div></div></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="row">
+        <div class="logo">DEIN BRAND</div>
+        <nav><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+      </div>
+      <p class="small" style="margin-top:28px">© 2026 Dein Brand. Alle Rechte vorbehalten.</p>
+    </footer>
+  </div>
+
+  <nav class="funnel-nav"><a href="/lead-magnet/">1 Lead Magnet</a><a class="on" href="/book-a-call/">2 Book a Call</a><a href="/buy/">3 Buy</a></nav>
+
+  <script>
+    (function () {
+      var monthNames = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+      var times = ["09:00","10:30","13:00","14:30","16:00"];
+      var today = new Date(); today.setHours(0,0,0,0);
+      var view = new Date(today.getFullYear(), today.getMonth(), 1);
+      var selDay = null;
+      var daysEl = document.getElementById("days"), slotsEl = document.getElementById("slots");
+
+      function render() {
+        document.getElementById("month").textContent = monthNames[view.getMonth()] + " " + view.getFullYear();
+        daysEl.innerHTML = "";
+        ["Mo","Di","Mi","Do","Fr","Sa","So"].forEach(function (d) {
+          var s = document.createElement("div"); s.className = "wd"; s.textContent = d; daysEl.appendChild(s);
+        });
+        var offset = (view.getDay() + 6) % 7;
+        for (var i = 0; i < offset; i++) daysEl.appendChild(document.createElement("span"));
+        var n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+        for (var d = 1; d <= n; d++) {
+          var date = new Date(view.getFullYear(), view.getMonth(), d);
+          var b = document.createElement("button"); b.type = "button"; b.textContent = d;
+          var wd = date.getDay();
+          if (date > today && wd !== 0 && wd !== 6) {
+            b.className = "av";
+            if (selDay && +selDay === +date) b.className += " sel";
+            b.onclick = (function (dt) { return function () { selDay = dt; render(); renderSlots(); }; })(date);
+          } else b.disabled = true;
+          daysEl.appendChild(b);
+        }
+      }
+      function renderSlots() {
+        slotsEl.innerHTML = "";
+        var h = document.createElement("p"); h.className = "small";
+        h.textContent = selDay.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+        slotsEl.appendChild(h);
+        times.forEach(function (t) {
+          var b = document.createElement("button"); b.type = "button"; b.textContent = t;
+          b.onclick = function () {
+            document.querySelectorAll("#cal > div:not(.cal-done)").forEach(function (el) { el.style.display = "none"; });
+            document.getElementById("done").style.display = "block";
+            document.getElementById("done-text").textContent = h.textContent + " um " + t + " Uhr";
+          };
+          slotsEl.appendChild(b);
+        });
+      }
+      document.getElementById("prev").onclick = function () {
+        var p = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+        if (p >= new Date(today.getFullYear(), today.getMonth(), 1)) { view = p; render(); }
+      };
+      document.getElementById("next").onclick = function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); };
+      render();
+    })();
+  </script>
+</body>
+</html>

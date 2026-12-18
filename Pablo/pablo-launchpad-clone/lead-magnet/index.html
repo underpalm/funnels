@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Magnet – Kostenloses Training</title>
+  <link rel="stylesheet" href="/funnel-assets/funnel.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><a class="logo" href="/lead-magnet/">DEIN BRAND</a></header>
+
+    <section class="center" style="padding-top:24px">
+      <span class="pill">Für Agenturinhaber, Coaches &amp; Creator</span>
+      <h1>Lass mich dein Business mit dem bewährten <span class="ph">[Dein Modell]</span> skalieren</h1>
+      <p class="lead">Ich habe in den letzten Jahren <span class="ph">[Ergebnis]</span> aufgebaut. In diesem kostenlosen Training zeige ich dir Schritt für Schritt das System dahinter, damit du es in deinem Business umsetzen kannst.</p>
+
+      <div class="video"><div class="play" aria-label="Video abspielen"></div><span class="cap">Video hier einfügen</span></div>
+
+      <h2 style="margin-top:64px">Unsere Zahlen sprechen<br>für sich</h2>
+      <div class="stats">
+        <div class="stat"><div class="num">[€X]+</div><div class="lbl">Umsatz generiert</div></div>
+        <div class="stat"><div class="num">[X]+</div><div class="lbl">Kunden</div></div>
+      </div>
+
+      <p class="muted" style="margin-top:48px;max-width:520px;margin-inline:auto">
+        <b style="color:var(--text)">Auf der nächsten Seite zeige ich dir genau, wie du dein Business in einem <span class="ph">[30]</span>-minütigen Video skalierst</b>, besser als die meisten bezahlten Kurse. Kostenlos.
+      </p>
+
+      <form class="form card" id="lead-form">
+        <label>Name<input name="name" required autocomplete="name" placeholder="Max Mustermann"></label>
+        <label>E-Mail<input name="email" type="email" required autocomplete="email" placeholder="max@beispiel.de"></label>
+        <button class="btn block" type="submit">Jetzt kostenlos ansehen</button>
+        <p class="small center">Kein Spam. Abmeldung jederzeit möglich.</p>
+      </form>
+    </section>
+
+    <section class="center" style="padding-top:24px">
+      <p class="small">Unternehmen, denen wir beim Skalieren geholfen haben</p>
+      <div class="logos"><span>LOGO 1</span><span>LOGO 2</span><span>LOGO 3</span><span>LOGO 4</span><span>LOGO 5</span></div>
+    </section>
+
+    <footer>
+      <div class="row">
+        <div>
+          <div class="logo">DEIN BRAND</div>
+          <p class="small" style="margin-top:8px;max-width:280px">Wir helfen Unternehmern, ihr Business mit einem klaren System zu skalieren.</p>
+        </div>
+        <nav><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a></nav>
+      </div>
+      <p class="small" style="margin-top:28px">© 2026 Dein Brand. Alle Rechte vorbehalten.</p>
+    </footer>
+  </div>
+
+  <nav class="funnel-nav"><a class="on" href="/lead-magnet/">1 Lead Magnet</a><a href="/book-a-call/">2 Book a Call</a><a href="/buy/">3 Buy</a></nav>
+
+  <script>
+    // Lokal: kein Versand an einen Server, nur Weiterleitung zum nächsten Funnel-Schritt.
+    document.getElementById("lead-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.location.href = "/book-a-call/";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+import http.server, os, sys
+ROOT=os.path.expanduser('~/pablo-launchpad-clone')
+class H(http.server.SimpleHTTPRequestHandler):
+    def __init__(s,*a,**k): super().__init__(*a,directory=ROOT,**k)
+    def send_head(s):
+        p=s.translate_path(s.path)
+        if not os.path.exists(p) or (os.path.isdir(p) and not os.path.exists(os.path.join(p,'index.html'))):
+            s.path='/index.html'
+        return super().send_head()
+http.server.ThreadingHTTPServer(('127.0.0.1',int(sys.argv[1]) if len(sys.argv)>1 else 5173),H).serve_forever()
