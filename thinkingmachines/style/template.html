@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seitentitel</title>
+  <link rel="icon" type="image/png" href="/images/new-logo.png">
+  <link rel="preload" href="/fonts/iowan-old-style/iowan-old-style_regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/iowan-old-style/iowan-old-style_bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/gt-america/GT-America-Standard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style/tokens.css">
+  <style>@font-face { font-family: "Chakra Petch"; src: url("/fonts/chakra-petch/chakra-petch-v12-latin-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }</style>
+</head>
+<body>
+
+  <!-- PUNKTE-ANIMATION an den Rändern (Signatur-Element) -->
+  <canvas class="edge-dots" aria-hidden="true" data-depth="1" data-pace="1.6"></canvas>
+
+  <!-- HEADER: Logo links, Navigation rechts; versteckt sich beim Runterscrollen -->
+  <header class="site-header" id="site-header">
+    <a class="logo" href="/" aria-label="Startseite"><img src="/images/new-logo.png" alt="Logo"></a>
+    <nav class="top-nav" aria-label="Hauptnavigation">
+      <a href="#">Produkt</a>
+      <a href="#">Plattform</a>
+      <a href="#">Forschung</a>
+      <a href="#">News</a>
+      <a href="#">Karriere</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Mobil">
+    <a href="/">Start</a><a href="#">Produkt</a><a href="#">Plattform</a><a href="#">Forschung</a><a href="#">News</a><a href="#">Karriere</a>
+  </nav>
+
+  <main>
+    <div class="page">
+
+      <!-- TITEL + DATUM -->
+      <div class="post-heading reveal">
+        <h1 class="post-title">Titel der neuen Seite in Satzschreibung</h1>
+        <div class="post-date">17. Dez. 2026</div>
+      </div>
+
+      <!-- COVER-VIDEO (12px Radius, Play-Kreis, Beschriftung links/rechts) -->
+      <div class="cover reveal">
+        <div class="media" style="aspect-ratio:16/9;background:#cfcfcb">
+          <!-- <img src="/images/cover.jpg" alt=""> oder <video …> -->
+          <div class="media-label"><span>Produktname</span><span>Firmenname</span></div>
+          <button class="play" aria-label="Video abspielen"></button>
+        </div>
+      </div>
+
+      <!-- BUTTONS: graue Pille + Plain, ohne Pfeile -->
+      <div class="button-group">
+        <a class="btn primary" href="#">Jetzt ausprobieren</a>
+        <a class="btn plain" href="#">Auf die Warteliste</a>
+      </div>
+
+      <!-- RASTER: Inhaltsverzeichnis links, Lesespalte Mitte -->
+      <div class="post-shell">
+        <nav class="toc" id="toc" aria-label="Inhaltsverzeichnis">
+          <span class="toc-marker" aria-hidden="true"></span>
+          <ul>
+            <li><a href="#in-aktion">In Aktion</a></li>
+            <li><a href="#neuerungen">Neuerungen</a>
+              <ul>
+                <li><a href="#training">Training</a></li>
+                <li><a href="#infrastruktur">Infrastruktur</a></li>
+              </ul>
+            </li>
+            <li><a href="#benchmarks">Benchmarks</a></li>
+            <li><a href="#grenzen">Grenzen</a></li>
+            <li><a href="#loslegen">Heute loslegen</a></li>
+          </ul>
+        </nav>
+
+        <article class="prose">
+          <!-- EINLEITUNG -->
+          <p>Ein ruhiger Einleitungsabsatz in Serif, 17 px, Zeilenhöhe 1,6. Links sehen aus wie <a href="#">dieser hier</a>: gleiche Farbe wie der Text, fein unterstrichen. Wichtige Begriffe werden <strong>fett</strong> gesetzt, Fachbegriffe <em>kursiv</em>.</p>
+          <p>Ein zweiter Absatz erklärt, worum es geht. Kurz, sachlich, in der ersten Person Plural. Eine <mark>Hervorhebung</mark> nutzt den gelben Marker.</p>
+
+          <h2 id="in-aktion"><a class="heading-anchor" href="#in-aktion" aria-hidden="true">#</a>In Aktion</h2>
+          <p>Unten einige Beispiele unserer Partner. Jedes Video hat darunter das Partner-Logo und einen Text mit fettem Einstieg.</p>
+
+          <!-- PARTNER-VIDEO: Video, Logo darunter, Text mit fettem Einstieg -->
+          <div class="partner-video">
+            <div class="media" style="aspect-ratio:16/9;background:#c9c7c2">
+              <div class="media-label"><span>Partner A</span><span>Firmenname</span></div>
+              <button class="play" aria-label="Video abspielen"></button>
+            </div>
+            <div class="partner-logo"><svg viewBox="0 0 110 20" aria-label="Partner A"><text x="0" y="16" font-family="var(--font-sans)" font-size="18" font-weight="500" fill="#000">Partner A</text></svg></div>
+            <p><strong>Wissen, wann man einsteigt:</strong> Kurze Beschreibung, was in diesem Beispiel passiert und warum es zeigt, was das Produkt kann.<a class="footnote-marker" href="#fn1" id="fnref1">1</a></p>
+          </div>
+
+          <!-- TABS + GALERIE (ohne Pfeil-Knöpfe) -->
+          <div class="tabs" role="tablist" aria-label="Beispiele">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="g1">Multitasking</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="g2">Steuerung</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="g3">Tutorial</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="g4">Zusammenarbeit</button>
+          </div>
+          <div class="gallery">
+            <figure class="gallery-panel" id="g1" style="margin:0">
+              <div class="media" style="aspect-ratio:16/9;background:#c4c8c6"><div class="media-label"><span>Beispiel 1</span><span>Firmenname</span></div><button class="play" aria-label="Video abspielen"></button></div>
+              <figcaption><b>Multitasking:</b> Bildunterschrift zum ersten Beispiel.</figcaption>
+            </figure>
+            <figure class="gallery-panel" id="g2" style="margin:0" hidden>
+              <div class="media" style="aspect-ratio:16/9;background:#cbc6bf"><div class="media-label"><span>Beispiel 2</span><span>Firmenname</span></div><button class="play" aria-label="Video abspielen"></button></div>
+              <figcaption><b>Steuerung:</b> Bildunterschrift zum zweiten Beispiel.</figcaption>
+            </figure>
+            <figure class="gallery-panel" id="g3" style="margin:0" hidden>
+              <div class="media" style="aspect-ratio:16/9;background:#c2c6cb"><div class="media-label"><span>Beispiel 3</span><span>Firmenname</span></div><button class="play" aria-label="Video abspielen"></button></div>
+              <figcaption><b>Tutorial:</b> Bildunterschrift zum dritten Beispiel.</figcaption>
+            </figure>
+            <figure class="gallery-panel" id="g4" style="margin:0" hidden>
+              <div class="media" style="aspect-ratio:16/9;background:#cdcac4"><div class="media-label"><span>Beispiel 4</span><span>Firmenname</span></div><button class="play" aria-label="Video abspielen"></button></div>
+              <figcaption><b>Zusammenarbeit:</b> Bildunterschrift zum vierten Beispiel.</figcaption>
+            </figure>
+          </div>
+
+          <h2 id="neuerungen"><a class="heading-anchor" href="#neuerungen" aria-hidden="true">#</a>Neuerungen</h2>
+          <p>Abschnitte beginnen mit einer H2. Unterabschnitte sind kursive H3.</p>
+
+          <h3 id="training"><a class="heading-anchor" href="#training" aria-hidden="true">#</a>Training</h3>
+          <p><span class="lead">Architektur.</span> Absätze können mit einem fetten Stichwort beginnen. So lassen sich lange Abschnitte gut überfliegen, ohne weitere Überschriften zu brauchen.</p>
+          <p><span class="lead">Daten.</span> Ein weiterer Absatz mit fettem Einstieg und einer Fußnote.<a class="footnote-marker" href="#fn2" id="fnref2">2</a></p>
+
+          <!-- DIAGRAMM (breiter als die Textspalte) mit Abspiel-Steuerung -->
+          <figure class="wide">
+            <div class="diagram">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.5rem 0">
+                <div style="display:grid;gap:8px"><span class="node">Eingabe A</span><span class="node">Eingabe B</span><span class="node">Eingabe C</span></div>
+                <span class="node accent">Kernsystem</span>
+                <div style="display:grid;gap:8px"><span class="node">Ausgabe 1</span><span class="node">Ausgabe 2</span></div>
+              </div>
+            </div>
+            <div class="timeline-controls">
+              <button class="speed-pill">0.25×</button>
+              <button class="round-btn" aria-label="Abspielen"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+            </div>
+            <figcaption><b>Figure 1:</b> Diagramme sitzen in einem gestrichelten Rahmen mit 12 px Radius. Abläufe bekommen runde Steuer-Knöpfe.</figcaption>
+          </figure>
+
+          <p class="summary">Ein kursiver Absatz fasst den vorherigen Abschnitt in zwei, drei Sätzen zusammen.</p>
+
+          <h3 id="infrastruktur"><a class="heading-anchor" href="#infrastruktur" aria-hidden="true">#</a>Infrastruktur</h3>
+          <p>Aufzählungen haben kleine eckige Punkte:</p>
+          <ul>
+            <li><strong>Erster Modus</strong>, mit einer kurzen Erklärung, was hier gemessen wird.</li>
+            <li><strong>Zweiter Modus</strong>, ebenfalls kurz erklärt.</li>
+          </ul>
+
+          <h2 id="benchmarks"><a class="heading-anchor" href="#benchmarks" aria-hidden="true">#</a>Benchmarks</h2>
+          <p>Tabellen sind breiter als die Textspalte. Der beste Wert jeder Zeile ist kräftig gelb, der zweitbeste hellgelb.</p>
+
+          <!-- BENCHMARK-TABELLE: Gruppenzeilen grau, beste Werte gelb -->
+          <div class="eval-scroll wide">
+            <table class="eval-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th><span class="t">Unser Modell</span><span class="s">allein / + Backend</span></th>
+                  <th><span class="t">Vergleich 1</span><span class="s">hohe Stufe</span></th>
+                  <th><span class="t">Vergleich 2</span><span class="s">hohe Stufe</span></th>
+                  <th><span class="t">Vergleich 3</span><span class="s">min. / max.</span></th>
+                  <th><span class="t">Vergleich 4</span><span class="s">Standard</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group"><td>Kategorie A<span class="s">Quelle der Werte</span></td><td colspan="5"></td></tr>
+                <tr><td>Test 1</td><td><span class="cell best">86.9 / 87.4</span></td><td>83.6</td><td><span class="cell second">86.6</span></td><td>76.0 / 79.1</td><td>73.4</td></tr>
+                <tr><td>Test 2</td><td><span class="cell best">78.9 / 88.4</span></td><td><span class="cell second">80.4</span></td><td>79.3</td><td>35.6 / 65.1</td><td>35.8</td></tr>
+                <tr class="group"><td>Kategorie B<span class="s">Quelle der Werte</span></td><td colspan="5"></td></tr>
+                <tr><td>Test 3</td><td><span class="cell best">80.9 / –</span></td><td>N/A</td><td>68.4*</td><td>67.0 / 66.1*</td><td><span class="cell second">70.1*</span></td></tr>
+                <tr><td>Test 4</td><td><span class="cell best">52.3 / –</span></td><td>N/A</td><td><span class="cell second">49.8</span></td><td>46.1 / 42.5*</td><td>44.7*</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><b>Ergebnisse im Vergleich.</b> Dunkelgelb markiert den besten Wert jeder Zeile, hellgelb den zweitbesten. * = selbst gemessen; N/A = nicht unterstützt.</p>
+
+          <!-- LINIENDIAGRAMM (zeichnet sich beim Hineinscrollen) -->
+          <div class="chart-heading">
+            <p class="chart-title">Ergebnis im Zeitverlauf</p>
+            <p class="chart-subtitle">Datensatz, Einheit</p>
+          </div>
+          <figure style="margin-top:0">
+            <svg class="chart-svg" id="line-chart" viewBox="0 0 660 300" role="img" aria-label="Liniendiagramm">
+              <g class="grid"><line x1="40" x2="650" y1="20" y2="20"/><line x1="40" x2="650" y1="80" y2="80"/><line x1="40" x2="650" y1="140" y2="140"/><line x1="40" x2="650" y1="200" y2="200"/><line x1="40" x2="650" y1="260" y2="260"/></g>
+              <g text-anchor="end"><text x="30" y="24">40</text><text x="30" y="84">38</text><text x="30" y="144">36</text><text x="30" y="204">34</text><text x="30" y="264">32</text></g>
+              <g text-anchor="middle"><text x="60" y="285">2 s</text><text x="210" y="285">5 s</text><text x="360" y="285">10 s</text><text x="510" y="285">20 s</text><text x="640" y="285">40 s</text></g>
+              <path class="line" d="M60 230 C160 150 260 110 360 90 S 560 60 640 50"/>
+              <g fill="var(--brand-cobalt)"><circle cx="60" cy="230" r="4"/><circle cx="360" cy="90" r="4"/><circle cx="640" cy="50" r="4"/></g>
+              <g fill="var(--fg5)"><circle cx="150" cy="200" r="4"/><circle cx="300" cy="170" r="4"/><circle cx="480" cy="120" r="4"/></g>
+            </svg>
+            <figcaption><b>Figure 2:</b> Diagramme nutzen feine graue Hilfslinien, Sans 12 px für Achsen, Kobaltblau für den eigenen Wert und Grau für Vergleiche.</figcaption>
+          </figure>
+
+          <!-- BALKEN-RANGLISTE (Balken wachsen beim Hineinscrollen) -->
+          <div class="chart-heading"><p class="chart-title">Zeit bis zur ersten Antwort, Sekunden</p></div>
+          <figure style="margin-top:0">
+            <div class="leaderboard reveal-pending" id="leaderboard">
+              <div class="lb-row" style="--i:0"><span class="lb-name">Vergleich 1<span class="lb-detail">hohe Stufe</span></span><div class="lb-track"><div class="lb-bar" style="--w:26%"></div></div><span class="lb-value">0.41</span></div>
+              <div class="lb-row featured" style="--i:1"><span class="lb-name">Unser Modell<span class="lb-detail">allein</span></span><div class="lb-track"><div class="lb-bar" style="--w:36%"></div></div><span class="lb-value">0.55</span></div>
+              <div class="lb-row" style="--i:2"><span class="lb-name">Vergleich 2<span class="lb-detail">Standard</span></span><div class="lb-track"><div class="lb-bar" style="--w:37%"></div></div><span class="lb-value">0.57</span></div>
+              <div class="lb-row" style="--i:3"><span class="lb-name">Vergleich 3<span class="lb-detail">hoch</span></span><div class="lb-track"><div class="lb-bar" style="--w:52%"></div></div><span class="lb-value">0.80</span></div>
+              <div class="lb-row" style="--i:4"><span class="lb-name">Vergleich 4<span class="lb-detail">min. Stufe</span></span><div class="lb-track"><div class="lb-bar" style="--w:77%"></div></div><span class="lb-value">1.18</span></div>
+              <div class="lb-row" style="--i:5"><span class="lb-name">Vergleich 5<span class="lb-detail">Plus</span></span><div class="lb-track"><div class="lb-bar" style="--w:100%"></div></div><span class="lb-value">1.54</span></div>
+            </div>
+            <figcaption><b>Figure 3:</b> Ranglisten mit abwechselnd grau hinterlegten Zeilen. Der eigene Wert ist kobaltblau und halbfett.</figcaption>
+          </figure>
+
+          <h2 id="grenzen"><a class="heading-anchor" href="#grenzen" aria-hidden="true">#</a>Grenzen</h2>
+          <p><span class="lead">Offen benennen.</span> Grenzen werden sachlich in eigenen Absätzen mit fettem Einstieg beschrieben.</p>
+          <blockquote>Zitate bekommen eine feine graue Linie links und gedämpften Text.</blockquote>
+          <p>Code steht so im Text: <code>npm run dev</code>. Längere Blöcke:</p>
+          <pre><code>const stil = "ruhig, weiß, typografisch";</code></pre>
+
+          <h2 id="loslegen"><a class="heading-anchor" href="#loslegen" aria-hidden="true">#</a>Heute loslegen</h2>
+          <p><span class="lead">Erste Schritte.</span> Ein Absatz, der erklärt, wie man anfängt, mit <a href="#">einem Link</a>.</p>
+          <p>Ein abschließender Satz zur Mission.</p>
+
+          <!-- Buttons am Ende wiederholen -->
+          <div class="button-group">
+            <a class="btn primary" href="#">Jetzt ausprobieren</a>
+            <a class="btn plain" href="#">Auf die Warteliste</a>
+          </div>
+
+          <!-- HINWEIS + FUSSNOTEN -->
+          <div class="disclaimer"><p>Allgemeiner Hinweis in kleiner grauer Sans-Schrift: Funktionen und Verhalten können sich noch ändern.</p></div>
+          <section class="footnotes" aria-label="Fußnoten">
+            <ol>
+              <li id="fn1">Erste Fußnote mit einer Erklärung. <a href="#fnref1" aria-label="Zurück zum Text">↩</a></li>
+              <li id="fn2">Zweite Fußnote. <a href="#fnref2" aria-label="Zurück zum Text">↩</a></li>
+            </ol>
+            <p>Rechtliches: <a href="#">Nutzungsrichtlinie</a>, <a href="#">Datendokumentation</a></p>
+          </section>
+
+          <!-- ARTIKEL-NAVIGATION -->
+          <nav class="post-nav" aria-label="Artikel">
+            <a href="#">zurück</a><a class="center" href="#top">nach oben</a><span></span>
+          </nav>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER: feine Linie, 5 Spalten mit grauen Überschriften, Copyright -->
+  <footer class="site-footer" id="top-footer">
+    <div class="footer-columns">
+      <div class="footer-column"><h4>Produkte</h4><ul><li><a href="#">Produkt A</a></li><li><a href="#">Produkt B</a></li><li><a href="#">Produkt C</a></li></ul></div>
+      <div class="footer-column"><h4>Plattform</h4><ul><li><a href="#">Überblick</a></li><li><a href="#">Doku</a></li><li><a href="#">Status</a></li></ul></div>
+      <div class="footer-column"><h4>Firma</h4><ul><li><a href="#">Über uns</a></li><li><a href="#">Blog</a></li><li><a href="#">News</a></li><li><a href="#">Karriere</a></li></ul></div>
+      <div class="footer-column"><h4>Rechtliches</h4><ul><li><a href="#">Nutzungsbedingungen</a></li><li><a href="#">Datenschutz</a></li><li><a href="#">Impressum</a></li></ul></div>
+      <div class="footer-column"><h4>Kontakt</h4><ul><li><a href="#">X</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">YouTube</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">Firmenname © 2026</div>
+  </footer>
+
+  <script src="/style/edge-dots.js" defer></script>
+  <script>
+    // Header beim Runterscrollen ausblenden, beim Hochscrollen zeigen
+    (() => {
+      const h = document.getElementById('site-header'); let last = scrollY;
+      addEventListener('scroll', () => { const y = scrollY; h.classList.toggle('is-hidden', y > last && y > 120); last = y; }, { passive: true });
+    })();
+    // Mobil-Menü
+    (() => {
+      const b = document.getElementById('menu-toggle'), m = document.getElementById('mobile-menu');
+      b.addEventListener('click', () => { const open = m.hidden; m.hidden = !open; b.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; });
+    })();
+    // Weich einblenden + Diagramme starten, wenn sichtbar
+    (() => {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        if (el.classList.contains('reveal')) el.classList.add('is-visible');
+        if (el.id === 'leaderboard') { el.classList.remove('reveal-pending'); el.classList.add('revealed'); }
+        if (el.id === 'line-chart') el.classList.add('revealed');
+        io.unobserve(el);
+      }), { threshold: .2 });
+      document.querySelectorAll('.reveal, #leaderboard, #line-chart').forEach(el => io.observe(el));
+    })();
+    // Tabs + Galerie
+    (() => {
+      const tabs = [...document.querySelectorAll('.tab')];
+      const show = i => tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); document.getElementById(t.getAttribute('aria-controls')).hidden = k !== i; });
+      const cur = () => tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    })();
+    // Inhaltsverzeichnis: wandernder Punkt am aktiven Abschnitt
+    (() => {
+      const toc = document.getElementById('toc'), marker = toc.querySelector('.toc-marker');
+      const links = [...toc.querySelectorAll('a')];
+      const targets = links.map(a => document.querySelector(a.hash)).filter(Boolean);
+      const update = () => {
+        let active = null;
+        for (const t of targets) if (t.getBoundingClientRect().top < innerHeight * 0.3) active = t;
+        links.forEach(a => a.classList.toggle('is-active', active && a.hash === '#' + active.id));
+        const a = active && links.find(l => l.hash === '#' + active.id);
+        toc.classList.toggle('has-marker', !!a);
+        if (a) { const r = a.getBoundingClientRect(), tr = toc.getBoundingClientRect(); marker.style.setProperty('--y', (r.top - tr.top + r.height / 2 - 2) + 'px'); }
+      };
+      addEventListener('scroll', update, { passive: true }); update();
+    })();
+    document.querySelector('.post-nav .center').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  </script>
+</body>
+</html>

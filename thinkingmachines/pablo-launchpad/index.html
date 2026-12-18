@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pablo Launchpad</title>
+  <link rel="icon" type="image/png" href="/images/new-logo.png">
+  <link rel="preload" href="/fonts/iowan-old-style/iowan-old-style_regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/iowan-old-style/iowan-old-style_bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/gt-america/GT-America-Standard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style/tokens.css">
+  <style>
+    @font-face { font-family: "Chakra Petch"; src: url("/fonts/chakra-petch/chakra-petch-v12-latin-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+    /* --- Seitenspezifisch, nur aus Tokens gebaut --- */
+    .post-title { max-width: 640px; }
+    .post-sub { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.5; color: var(--fg2); max-width: 560px; margin: 1rem auto 0; text-wrap: balance; }
+    .price-line { font-family: var(--font-sans); font-size: 13px; color: var(--fg3); text-align: center; margin: -1.5rem 0 2.5rem; }
+    .prose .price-line { margin: -.75rem 0 2rem; }
+
+    .prose .eyebrow { font-family: var(--font-sans); font-size: 13px; color: var(--fg3); margin: 3.6rem 0 -2.4rem; }
+    .prose .eyebrow + h2 { margin-top: 2.8rem; }
+
+    /* Kennzahlen */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 2rem 0 .5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stat { padding: 1.2rem 0; text-align: center; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat b { display: block; font-family: var(--font-serif); font-size: 1.875rem; font-weight: 600; line-height: 1.2; }
+    .stat span { font-family: var(--font-sans); font-size: 13px; color: var(--fg3); }
+
+    /* Ergebnisse-Tabelle */
+    .eval-table.wins td, .eval-table.wins th { text-align: left; white-space: normal; height: auto; padding-top: .7rem; padding-bottom: .7rem; vertical-align: top; }
+    .eval-table.wins td:first-child { min-width: 11rem; }
+    .eval-table.wins .s { display: block; font-size: 11px; color: var(--fg3); margin-top: .15rem; }
+    .eval-table.wins .cell { min-width: 0; }
+    .eval-table.wins tr.more { display: none; }
+    .eval-table.wins.show-all tr.more { display: table-row; }
+
+    /* Funnel-Diagramm */
+    .flow { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding: 1.4rem 0 .6rem; }
+    .flow .step { flex: 1 1 0; min-width: 110px; text-align: center; }
+    .flow .node { width: 100%; justify-content: center; }
+    .flow .meta { display: block; margin-top: .5rem; font-size: 12px; color: var(--fg3); }
+    .flow .link { flex: 0 0 28px; height: 1px; background: color-mix(in srgb, var(--fg4) 40%, transparent); }
+
+    /* Drei-Phasen-Diagramm */
+    .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: .5rem 0; }
+    .phase h4 { font: 500 13px/1.4 var(--font-sans); color: var(--fg); margin: 0 0 .7rem; display: flex; gap: .5rem; align-items: center; }
+    .phase h4 i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; background: color-mix(in srgb, var(--fg) 10%, var(--bg)); font-size: 11px; }
+    .phase ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .phase li { padding: 7px 10px; border-radius: 8px; background: var(--bg-subtle); color: var(--fg1); }
+    .phase:nth-child(1) li:last-child, .phase:nth-child(2) li:last-child, .phase:nth-child(3) li:last-child { background: color-mix(in srgb, var(--brand-azure) 12%, var(--bg)); color: var(--fg); font-weight: 500; }
+
+    /* Programm-Tabelle */
+    .programs td { white-space: normal !important; text-align: left !important; vertical-align: top; padding-top: .8rem !important; padding-bottom: .8rem !important; height: auto !important; }
+    .programs td:first-child { min-width: 12rem; }
+    .programs ul { margin: 0; padding: 0; list-style: none; }
+    .programs li { margin: 0 0 .25rem; }
+    .programs li::before { display: none; }
+    .programs .s { display: block; font-size: 11px; color: var(--fg3); margin-top: .15rem; }
+    .prose .table-note { margin-bottom: 2rem; }
+
+    /* Agenten-Vergleich */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.5rem 0 2rem; }
+    .compare .who { font: 500 13px/1.4 var(--font-sans); color: var(--fg3); margin: 0 0 .4rem; }
+    .compare blockquote { margin: 0 !important; }
+    .compare .ours blockquote { border-left-color: var(--brand-cobalt) !important; color: var(--fg) !important; }
+
+    /* Termine */
+    .schedule { font-family: var(--font-sans); font-size: 13px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin: -.4rem 0 1.45rem; border-top: 1px solid var(--line); }
+    .schedule div { padding: .7rem 0; border-bottom: 1px solid var(--line); }
+    .schedule div:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--line); }
+    .schedule b { font-weight: 500; color: var(--fg); display: block; }
+    .schedule span { color: var(--fg3); }
+
+    /* Preis */
+    .price { text-align: center; margin: 2rem 0 1rem; }
+    .price b { font-family: var(--font-serif); font-size: 2.75rem; font-weight: 600; line-height: 1.1; }
+    .price span { font-family: var(--font-sans); font-size: 15px; color: var(--fg3); margin-left: .25rem; }
+    .price p { margin: .6rem auto 0 !important; color: var(--fg2); max-width: 460px; }
+    .timeline li { margin-bottom: 1rem !important; }
+    .timeline b { font: 500 13px/1.4 var(--font-sans); color: var(--fg3); display: block; }
+
+    /* FAQ */
+    .faq { border-top: 1px solid var(--line); margin: 1.5rem 0 2rem; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; padding: 1rem 2rem 1rem 0; position: relative; font-weight: 600; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: .2rem; top: .95rem; font-family: var(--font-sans); font-weight: 400; color: var(--fg4); transition: transform .2s var(--ease-soft); }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { margin: 0 0 1.1rem !important; color: var(--fg2); }
+
+
+    /* Bilder */
+    .brand-logo-img { display: block; height: 44px; width: auto; margin: 0 auto 1.5rem; filter: invert(1); }
+    .shot { margin: 1.2rem 0 2rem; }
+    .shot .media { background: var(--bg-subtle); }
+    .profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1.5rem 0 .5rem; }
+    .profile-grid img, .win img, .site img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+    .wins-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; margin: 1.5rem 0 1rem; }
+    .win { margin: 0; }
+    .win h4 { font: 500 13px/1.4 var(--font-sans) !important; margin: .8rem 0 .2rem !important; color: var(--fg); }
+    .win h4 mark { padding: .1rem .3rem; border-radius: 3px; }
+    .win .who { font: 12px/1.4 var(--font-sans); color: var(--fg3); margin: 0 0 .35rem !important; }
+    .win p.story { font-size: 15px; line-height: 1.5; color: var(--fg2); margin: 0 !important; }
+    .wins-grid .win.more { display: none; }
+    .wins-grid.show-all .win.more { display: block; }
+    .int-ico { display: inline-block; height: 22px; width: auto; vertical-align: middle; margin-right: .6rem; }
+    .int-ico.wide-ico { height: 16px; }
+    .eval-table td:has(> .int-ico) { white-space: nowrap; min-width: 13rem; }
+    .call-shots .media:nth-child(2):last-child { grid-column: 1 / -1; }
+    .sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 1.5rem 0 2rem; }
+    .site { margin: 0; }
+    .site p { font-family: var(--font-sans); font-size: 13px; color: var(--fg3); margin: .6rem 0 0 !important; }
+    .site p b { font-weight: 500; color: var(--fg); display: block; font-size: 14px; }
+    .agents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px; margin: 1.5rem 0 2rem; }
+    .agent { margin: 0; }
+    .agent .media { aspect-ratio: 4 / 3; background: #111; }
+    .agent .media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .agent figcaption b { display: block; color: var(--fg); }
+    .call-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 1.2rem; }
+    .call-shots .media:first-child { grid-column: 1 / -1; }
+    @media (max-width: 767px) {
+      .profile-grid, .wins-grid, .sites, .agents { grid-template-columns: 1fr; }
+    }
+
+    .closing { text-align: center; margin-top: 4.5rem; }
+    .closing h2 { margin-top: 0 !important; }
+    .closing p { color: var(--fg2); }
+
+    @media (max-width: 767px) {
+      .stats, .phases, .compare, .schedule { grid-template-columns: 1fr; }
+      .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
+      .schedule div:nth-child(even) { padding-left: 0; border-left: 0; }
+      .flow .link { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas class="edge-dots" aria-hidden="true" data-depth="1" data-pace="1.6"></canvas>
+
+  <header class="site-header" id="site-header">
+    <a class="logo" href="/startseite/" aria-label="Pablo home"><img src="/images/new-logo.png" alt="Logo"></a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#software">Software</a>
+      <a href="#programs">Programs</a>
+      <a href="#ai-agents">AI agents</a>
+      <a href="#support">Support</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Mobile">
+    <a href="#software">Software</a><a href="#programs">Programs</a><a href="#ai-agents">AI agents</a><a href="#support">Support</a><a href="#pricing">Pricing</a><a href="#faqs">FAQs</a>
+  </nav>
+
+  <main>
+    <div class="page">
+
+      <div class="post-heading reveal">
+        <img class="brand-logo-img" src="img/logo-white.png" alt="Pablo Launchpad" width="2666" height="704">
+        <h1 class="post-title">Turn what you already know into a digital product that’s built, priced and taking payments</h1>
+        <p class="post-sub">Everything you need to build, launch and scale your digital business, all in one place.</p>
+      </div>
+
+      <div class="cover reveal">
+        <figure style="margin:0">
+          <div class="media" style="background:var(--bg-subtle)">
+            <img src="img/dashboard.webp" alt="The Pablo dashboard showing sales and revenue" width="2000" height="1036">
+          </div>
+        </figure>
+      </div>
+
+      <div class="button-group">
+        <a class="btn primary" href="#pricing">Join Pablo Launchpad</a>
+        <a class="btn plain" href="#included">See what’s included</a>
+      </div>
+      <p class="price-line">$99 a month. Cancel anytime. 0% transaction fees.</p>
+
+      <div class="post-shell">
+        <nav class="toc" id="toc" aria-label="Table of contents">
+          <span class="toc-marker" aria-hidden="true"></span>
+          <ul>
+            <li><a href="#genflow">Built by Genflow</a></li>
+            <li><a href="#community-wins">Community wins</a></li>
+            <li><a href="#software">The software</a>
+              <ul>
+                <li><a href="#integrations">Integrations</a></li>
+                <li><a href="#live-on-pablo">Live on Pablo</a></li>
+              </ul>
+            </li>
+            <li><a href="#the-path">Build, launch, scale</a></li>
+            <li><a href="#programs">The programs</a></li>
+            <li><a href="#ai-agents">AI agents</a></li>
+            <li><a href="#support">Live support</a></li>
+            <li><a href="#bonuses">Bonuses</a></li>
+            <li><a href="#included">What’s included</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+          </ul>
+        </nav>
+
+        <article class="prose">
+
+          <!-- ============ GENFLOW ============ -->
+          <p class="eyebrow">Built by Genflow</p>
+          <h2 id="genflow"><a class="heading-anchor" href="#genflow" aria-hidden="true">#</a>You’re not doing this “alone”. You’re doing it with the team behind <mark>$400M+ in online sales</mark></h2>
+          <p>For over a decade, Genflow has built the digital offers behind some of the biggest names online. Pablo Launchpad puts that same team, that same playbook and that same system in your hands.</p>
+          <div class="stats">
+            <div class="stat"><b>$400M+</b><span>in online sales</span></div>
+            <div class="stat"><b>1000+</b><span>entrepreneurs</span></div>
+            <div class="stat"><b>150+</b><span>team members</span></div>
+          </div>
+          <p class="table-note" style="margin-top:.8rem">Figures as reported by Genflow.</p>
+          <h3 id="helped"><a class="heading-anchor" href="#helped" aria-hidden="true">#</a>Some of the people we have helped launch over the years</h3>
+          <figure class="wide" style="margin-top:0">
+            <div class="profile-grid">
+              <img src="img/genflow/senada.greca.webp" alt="Instagram profile of @senada.greca" loading="lazy">
+              <img src="img/genflow/imangadzhi.webp" alt="Instagram profile of @imangadzhi" loading="lazy">
+              <img src="img/genflow/gregogallagher.webp" alt="Instagram profile of @gregogallagher" loading="lazy">
+              <img src="img/genflow/mikethurston.webp" alt="Instagram profile of @mikethurston" loading="lazy">
+              <img src="img/genflow/jamessmith.webp" alt="Instagram profile of @jamessmith" loading="lazy">
+              <img src="img/genflow/growingannanas.webp" alt="Instagram profile of @growingannanas" loading="lazy">
+              <img src="img/genflow/gracebeverley.webp" alt="Instagram profile of @gracebeverley" loading="lazy">
+              <img src="img/genflow/leanadeebb.webp" alt="Instagram profile of @leanadeebb" loading="lazy">
+              <img src="img/genflow/aliabdaal.webp" alt="Instagram profile of @aliabdaal" loading="lazy">
+            </div>
+            <figcaption><b>Figure 1:</b> Instagram profiles of creators Genflow has helped launch.</figcaption>
+          </figure>
+
+
+          <!-- ============ COMMUNITY WINS ============ -->
+          <p class="eyebrow">Community wins</p>
+          <h2 id="community-wins"><a class="heading-anchor" href="#community-wins" aria-hidden="true">#</a>Real people. Real businesses. Live on Pablo.</h2>
+          <p>Coaches, clinicians, creators and experts who packaged what they know and built it on Pablo. Plenty of them started with a few thousand followers or less.</p>
+
+          <div class="wins-grid" id="wins">
+              <figure class="win">
+                <img src="img/ig/forthedogs.webp" alt="Instagram profile of @forthedogs" loading="lazy" width="720" height="288">
+                <h4><mark style="background:var(--mark-bg-strong)">6-figure online business in 10 months</mark></h4>
+                <p class="who">Wesley Swainston · Dog trainer · 391k followers</p>
+                <p class="story">Left the military and was training dogs in person. Turned everything he teaches into a course he now sells one to many.</p>
+              </figure>
+              <figure class="win">
+                <img src="img/ig/tinyleafbyvictoria.webp" alt="Instagram profile of @tinyleafbyvictoria" loading="lazy" width="720" height="288">
+                <h4><mark>11k+ leads on her first lead magnet</mark></h4>
+                <p class="who">Victoria · Asian vegan cook · 105k followers</p>
+                <p class="story">Had a following but wasn’t sure she could monetise it. Then launched a low ticket product to those leads.</p>
+              </figure>
+              <figure class="win">
+                <img src="img/ig/drhanaa.peacewithinhome.webp" alt="Instagram profile of @drhanaa.peacewithinhome" loading="lazy" width="720" height="288">
+                <h4><mark>760 sign-ups in 24 hours</mark></h4>
+                <p class="who">Dr. Hanaa Ghannoum · Parenting coach · 391k followers</p>
+                <p class="story">Had too many products and no clear offer. Built one lead magnet around the problem her audience was dealing with.</p>
+              </figure>
+              <figure class="win">
+                <img src="img/ig/bensantos508.webp" alt="Instagram profile of @bensantos508" loading="lazy" width="720" height="288">
+                <h4><mark style="background:var(--mark-bg-strong)">$20,000 in 24 hours</mark></h4>
+                <p class="who">Ben Santos · Personal brand coach · 72.7k followers</p>
+                <p class="story">Was doing the work for clients and wanted his own product. Packaged his client experience into a program and launched it.</p>
+              </figure>
+              <figure class="win">
+                <img src="img/ig/iamfrancebrunel.webp" alt="Instagram profile of @iamfrancebrunel" loading="lazy" width="720" height="288">
+                <h4><mark>1,000+ joined her waitlist</mark></h4>
+                <p class="who">France Brunel · Home designer · 236k followers</p>
+                <p class="story">Had a big audience and lead magnets that weren’t converting. Followed our framework and relaunched.</p>
+              </figure>
+              <figure class="win">
+                <img src="img/ig/lancesamways.webp" alt="Instagram profile of @lancesamways" loading="lazy" width="720" height="288">
+                <h4><mark>808 sign-ups overnight</mark></h4>
+                <p class="who">Lance Samways · Mindset and accountability coach · 1,640 followers</p>
+                <p class="story">Was building an audience but didn’t know how to convert it. Launched a webinar waitlist using our page framework.</p>
+              </figure>
+              <figure class="win">
+                <img src="img/ig/ghabibaweston.webp" alt="Instagram profile of @ghabibaweston" loading="lazy" width="720" height="288">
+                <h4><mark style="background:var(--mark-bg-strong)">$15,000 in 30 days</mark></h4>
+                <p class="who">Ghabiba Weston · Writer, neuroscientist, podcaster · 1,610 followers</p>
+                <p class="story">Had an idea to grow her existing offer. Packaged her skills into a workshop and had her first $15k month.</p>
+              </figure>
+              <figure class="win">
+                <img src="img/ig/daughterrestored.webp" alt="Instagram profile of @daughterrestored" loading="lazy" width="720" height="288">
+                <h4><mark>Lead magnet converting at 64%</mark></h4>
+                <p class="who">Nakia Ringger · Faith-based life coach · 32.9k followers</p>
+                <p class="story">Was unsure what she could sell. Found a clear solution to her audience’s problem and built around it.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/hortense.bam.webp" alt="Instagram profile of @hortense.bam" loading="lazy" width="720" height="288">
+                <h4>48% conversion rate in week one</h4>
+                <p class="who">Hortense · Fantasy author · 7,525 followers</p>
+                <p class="story">Wasn’t sure what her readers wanted. Learned how to ask them, then launched a lead magnet built on their answers.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/jefftao_.webp" alt="Instagram profile of @jefftao_" loading="lazy" width="720" height="288">
+                <h4>Over $15k in two weeks</h4>
+                <p class="who">Jeff Tao, PhD · Coach for researchers · 95.2k followers</p>
+                <p class="story">Had an engaged audience but no way to turn their attention into sales. Now his content brings in income.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/attycronin.webp" alt="Instagram profile of @attycronin" loading="lazy" width="720" height="288">
+                <h4>5 clients from her DMs alone</h4>
+                <p class="who">Atty Cronin · Career coach · 1,438 followers</p>
+                <p class="story">Was growing an audience and wanted to monetise at the same time. Learned how to find out what her audience needed right now.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/miles_mortensen.webp" alt="Instagram profile of @miles_mortensen" loading="lazy" width="720" height="288">
+                <h4>100+ waitlist sign-ups in a day</h4>
+                <p class="who">Miles Mortensen · Strength and mobility coach · 258k followers</p>
+                <p class="story">Wasn’t sure his audience wanted a digital product, so he tested it first with free value and a waitlist.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/itselakash.webp" alt="Instagram profile of @itselakash" loading="lazy" width="720" height="288">
+                <h4>£4,171 in sales on Pablo</h4>
+                <p class="who">Ela Kash · Finance educator · 109k followers</p>
+                <p class="story">A chartered accountant who launched her Money Up Challenge and waitlist on Pablo.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/geraldinegonzales_.webp" alt="Instagram profile of @geraldinegonzales_" loading="lazy" width="720" height="288">
+                <h4>60% opt-in rate on her free guide</h4>
+                <p class="who">Geraldine Gonzales · Personal brand coach · 17.3k followers</p>
+                <p class="story">Wanted to leave her 9 to 5. Built her lead magnet from her audience’s data, and is now building her high ticket offer.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/ireneoyang.webp" alt="Instagram profile of @ireneoyang" loading="lazy" width="720" height="288">
+                <h4>$2,500 in 24 hours</h4>
+                <p class="who">Irene Oyang · Mental performance coach · 9,986 followers</p>
+                <p class="story">Got her first lead magnet and nurture emails live. The right structure led to her selling her high ticket offer.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/zofiatykwinskasutkowska.webp" alt="Instagram profile of @zofiatykwinskasutkowska" loading="lazy" width="720" height="288">
+                <h4>Full funnel built in 30 days</h4>
+                <p class="who">Zofia · Wellbeing coach · 1,856 followers</p>
+                <p class="story">Wasn’t clear on who her audience was. Gathered the right data, found what they struggled with most, and built it all in a month.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/antoinemarneffe.webp" alt="Instagram profile of @antoinemarneffe" loading="lazy" width="720" height="288">
+                <h4>$5k+ of 1:1 coaching in a month</h4>
+                <p class="who">Antoine Marneffe · Transformation coach · 103k followers</p>
+                <p class="story">Wasn’t clear on what to sell and wasn’t making sales. Worked out where his experience fits and packaged it.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/dr.sigri_reyes.webp" alt="Instagram profile of @dr.sigri_reyes" loading="lazy" width="720" height="288">
+                <h4>Funnels live in 30 days, calls booked</h4>
+                <p class="who">Dr. Sigri Reyes · Pregnancy and postpartum physio · 9,898 followers</p>
+                <p class="story">Ran an in-person clinic and wanted to help more mums than her clinic allows.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/eavannabreenskinandlaserclinic.webp" alt="Instagram profile of @eavannabreenskinandlaserclinic" loading="lazy" width="720" height="288">
+                <h4>Launched her first online course</h4>
+                <p class="who">Eavanna Breen · Skin and laser clinic owner · 7,776 followers</p>
+                <p class="story">Had an audience for her in-person clinic in Dublin. Found what they struggled with most and started earning online straight away.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/jeanene_gpp.webp" alt="Instagram profile of @jeanene_gpp" loading="lazy" width="720" height="288">
+                <h4>10 sales on her first launch</h4>
+                <p class="who">Jeanene Gray · Athlete mental performance coach · 17.1k followers</p>
+                <p class="story">Wanted to move away from 1:1 and get her time back. Warmed up her audience with email and launched.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/its.vutran.webp" alt="Instagram profile of @its.vutran" loading="lazy" width="720" height="288">
+                <h4>Calls booked and sales in one week</h4>
+                <p class="who">Vu Tran · Coach for barbers · 91k followers</p>
+                <p class="story">Wanted to retire from his in-person business. Worked out how to package his industry knowledge and launched his lead magnet.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/lucasvitality.webp" alt="Instagram profile of @lucasvitality" loading="lazy" width="720" height="288">
+                <h4>Over $1k in sales</h4>
+                <p class="who">Lucas Bubb · Strongman and health coach · 13.8k followers</p>
+                <p class="story">Wanted to turn his experience into a digital product. His first lead magnet led to his first sales within a month.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/_coachcat.webp" alt="Instagram profile of @_coachcat" loading="lazy" width="720" height="288">
+                <h4>New product and funnel for her ideal client</h4>
+                <p class="who">Catherine · Online fitness coach · 3,915 followers</p>
+                <p class="story">Couldn’t convert her audience with her old offer. Got clear on who she serves and built straight at them.</p>
+              </figure>
+              <figure class="win more">
+                <img src="img/ig/jaquada_renee.webp" alt="Instagram profile of @jaquada_renee" loading="lazy" width="720" height="288">
+                <h4>Built her eco-system on Pablo in 1 week</h4>
+                <p class="who">Jaquada Renee · AI and systems strategist · 3,127 followers</p>
+                <p class="story">Built out her business, She Became Her, on Pablo.</p>
+              </figure>
+          </div>
+          <div class="button-group" style="margin:.5rem 0 1rem"><button class="btn plain" id="wins-toggle" type="button">See all 24 members</button></div>
+          <p class="table-note"><b>Member results.</b> Dark yellow marks revenue milestones, light yellow marks lead and sign-up milestones. Results as reported by members; individual results vary.</p>
+
+          <div class="button-group"><a class="btn primary" href="#pricing">Join Pablo Launchpad</a></div>
+          <p class="price-line">$99 a month. Cancel anytime.</p>
+
+          <!-- ============ SOFTWARE ============ -->
+          <p class="eyebrow">The software</p>
+          <h2 id="software"><a class="heading-anchor" href="#software" aria-hidden="true">#</a>Your whole business runs on one platform. Not five.</h2>
+          <p>A page builder, a course platform, email software, a payment tool and something to glue it together. Most people pay for all of that, then pay fees on every sale. Pablo is all of it, in one login.</p>
+
+          <p><span class="lead">Build pages without waiting on a developer.</span> Pick a template, add your copy, images and video, and publish. Or ask Claude, ChatGPT or Gemini to build your page and paste it straight into a code embed. Connect your own domain or use a free Pablo one.</p>
+          <figure class="shot"><div class="media"><img src="img/software/pages.webp" alt="Choosing a page template in Pablo" loading="lazy" width="1200" height="750"></div><figcaption><b>Pages:</b> pick a template and start editing.</figcaption></figure>
+          <p><span class="lead">A funnel for every kind of offer.</span> Lead magnets, waitlists, low ticket, high ticket, 1:1 coaching, events, webinars and more. Pick the flow that fits and build every step without touching code.</p>
+          <figure class="shot"><div class="media"><img src="img/software/funnels.webp" alt="Funnel types in Pablo" loading="lazy" width="1200" height="750"></div><figcaption><b>Funnels:</b> lead magnet, waitlist, low ticket, high ticket, 1:1 coaching, events and webinars.</figcaption></figure>
+
+          <figure class="wide">
+            <div class="diagram">
+              <div class="flow">
+                <div class="step"><span class="node">Lead magnet</span><span class="meta">1,270 leads</span></div>
+                <span class="link"></span>
+                <div class="step"><span class="node">Sales page</span><span class="meta">nurture by email</span></div>
+                <span class="link"></span>
+                <div class="step"><span class="node">Checkout</span><span class="meta">one-time, subscription, instalments</span></div>
+                <span class="link"></span>
+                <div class="step"><span class="node accent">Sale</span><span class="meta">48% conversion</span></div>
+              </div>
+            </div>
+            <figcaption><b>Figure 2:</b> A typical funnel on Pablo. Every step, from lead magnet to checkout, is built and hosted in one place. Numbers are illustrative.</figcaption>
+          </figure>
+
+          <p><span class="lead">Sell anything you can teach.</span> If you can teach it, coach it or package it, you can sell it on Pablo, and deliver it there too with 4K video: courses, coaching, communities, memberships, ebooks and PDFs, paid webinars and AI coaches.</p>
+          <figure class="shot"><div class="media"><img src="img/software/products.webp" alt="Creating a new product in Pablo" loading="lazy" width="1200" height="750"></div><figcaption><b>Products:</b> video courses, AI coaches, downloadables and embeddables.</figcaption></figure>
+          <p><span class="lead">Get paid however your buyer wants to pay.</span> Free, one-time, subscriptions, instalments and pre-payments, including Klarna, Clearpay, Affirm and more. Money goes straight to your bank account.</p>
+          <figure class="shot"><div class="media"><img src="img/software/payments.webp" alt="Choosing a business model for a funnel" loading="lazy" width="1200" height="750"></div><figcaption><b>Payments:</b> free, one-time, subscription or instalment plan.</figcaption></figure>
+          <p><span class="lead">Unlimited email. No caps, no extra bill.</span> Email your whole list as often as you like. Start from ready-made welcome, launch and follow-up emails, build automations, or let Pablo AI write them for you.</p>
+          <figure class="shot"><div class="media"><img src="img/software/email.webp" alt="Starter email templates in Pablo" loading="lazy" width="1200" height="750"></div><figcaption><b>Email:</b> ready-made welcome, abandoned checkout and follow-up templates.</figcaption></figure>
+          <p><span class="lead">Your brand on everything. Not ours.</span> Fully white-labelled, from your landing page to checkout, emails and your own customer platform. Use a template or let Pablo AI generate it.</p>
+          <figure class="shot"><div class="media"><img src="img/software/brand.webp" alt="Choosing a theme template in Pablo" loading="lazy" width="1200" height="750"></div><figcaption><b>Brand:</b> one theme applied to pages, checkout, emails and portal.</figcaption></figure>
+          <p><span class="lead">0% transaction fee. Forever.</span> Some platforms take a cut of every single sale you make. Pablo never does, so every sale is yours.</p>
+
+          <div class="chart-heading">
+            <p class="chart-title">Transaction fee per sale</p>
+            <p class="chart-subtitle">Share of each sale kept by the platform, in percent</p>
+          </div>
+          <figure style="margin-top:0">
+            <div class="leaderboard reveal-pending" id="leaderboard">
+              <div class="lb-row" style="--i:0"><span class="lb-name">Platform A</span><div class="lb-track"><div class="lb-bar" style="--w:100%"></div></div><span class="lb-value">13%</span></div>
+              <div class="lb-row" style="--i:1"><span class="lb-name">Platform B</span><div class="lb-track"><div class="lb-bar" style="--w:77%"></div></div><span class="lb-value">10%</span></div>
+              <div class="lb-row" style="--i:2"><span class="lb-name">Platform C</span><div class="lb-track"><div class="lb-bar" style="--w:54%"></div></div><span class="lb-value">7%</span></div>
+              <div class="lb-row" style="--i:3"><span class="lb-name">Platform D</span><div class="lb-track"><div class="lb-bar" style="--w:46%"></div></div><span class="lb-value">6%</span></div>
+              <div class="lb-row featured" style="--i:4"><span class="lb-name">Pablo<span class="lb-detail">forever</span></span><div class="lb-track"><div class="lb-bar" style="--w:1.2%"></div></div><span class="lb-value">0%</span></div>
+            </div>
+            <figcaption><b>Figure 3:</b> Fees other platforms charge on every sale, compared with Pablo. Platform names left out.</figcaption>
+          </figure>
+
+          <h3 id="integrations"><a class="heading-anchor" href="#integrations" aria-hidden="true">#</a>Keep the tools you love. Pablo plugs straight in.</h3>
+          <div class="eval-scroll">
+            <table class="eval-table wins">
+              <tbody>
+                <tr><td><img class="int-ico" src="img/integrations/calendly.png" alt="">Calendly</td><td>Take calls from your Pablo pages, or embed any booking tool you like.</td></tr>
+                <tr><td><img class="int-ico" src="img/integrations/zoom.png" alt="">Zoom</td><td>Auto-register attendees for your Zoom meetings, webinars and events.</td></tr>
+                <tr><td><img class="int-ico" src="img/integrations/discord.png" alt="">Discord</td><td>Connect your Discord community to your Pablo products.</td></tr>
+                <tr><td><img class="int-ico" src="img/integrations/slack.png" alt="">Slack</td><td>Run your community in Slack, or link any other with a join link.</td></tr>
+                <tr><td><img class="int-ico" src="img/integrations/manychat.png" alt="">ManyChat</td><td>Point your ManyChat automations at any Pablo funnel.</td></tr>
+                <tr><td><img class="int-ico wide-ico" src="img/integrations/zapier.png" alt="">Zapier</td><td>Connect Pablo to your other apps and automate the busywork.</td></tr>
+                <tr><td><img class="int-ico" src="img/integrations/meta.png" alt="">Meta Pixel</td><td>Track website and customer platform traffic for your Meta ads.</td></tr>
+                <tr><td><img class="int-ico" src="img/integrations/ga.png" alt="">Google Analytics 4</td><td>Track traffic on your website and customer platform.</td></tr>
+                <tr><td><img class="int-ico" src="img/integrations/gtm.png" alt="">Google Tag Manager</td><td>Add your tags to your website and customer platform.</td></tr>
+                <tr><td><img class="int-ico" src="img/integrations/webhooks.png" alt="">Webhooks</td><td>Send Pablo events to any tool with your own webhook endpoints.</td></tr>
+                <tr><td>Custom code</td><td>Embed your own code anywhere on your pages.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="live-on-pablo"><a class="heading-anchor" href="#live-on-pablo" aria-hidden="true">#</a>Running on Pablo right now</h3>
+          <p>Courses, coaching, clinics and communities. Click through and see them live.</p>
+          <div class="sites">
+            <figure class="site"><img src="img/ig/jeanene_gpp.webp" alt="Instagram profile of @jeanene_gpp" loading="lazy" width="720" height="288"><p><b>Jeanene Gray, M.Ed., M.S.</b>Mental performance coach · <a href="#">See it live</a></p></figure>
+            <figure class="site"><img src="img/ig/bensantos508.webp" alt="Instagram profile of @bensantos508" loading="lazy" width="720" height="288"><p><b>Ben Santos</b>Creative director, content strategist and growth partner · <a href="#">See it live</a></p></figure>
+            <figure class="site"><img src="img/ig/miles_mortensen.webp" alt="Instagram profile of @miles_mortensen" loading="lazy" width="720" height="288"><p><b>Miles Mortensen</b>Fitness coach · <a href="#">See it live</a></p></figure>
+            <figure class="site"><img src="img/ig/jaquada_renee.webp" alt="Instagram profile of @jaquada_renee" loading="lazy" width="720" height="288"><p><b>Jaquada Renee</b>AI consultant · <a href="#">See it live</a></p></figure>
+            <figure class="site"><img src="img/ig/its.vutran.webp" alt="Instagram profile of @its.vutran" loading="lazy" width="720" height="288"><p><b>Vu Tran</b>Barber turned mentor · <a href="#">See it live</a></p></figure>
+            <figure class="site"><img src="img/ig/iamfrancebrunel.webp" alt="Instagram profile of @iamfrancebrunel" loading="lazy" width="720" height="288"><p><b>France Brunel</b>Interior design and yoga teacher · <a href="#">See it live</a></p></figure>
+            <figure class="site"><img src="img/ig/drhanaa.peacewithinhome.webp" alt="Instagram profile of @drhanaa.peacewithinhome" loading="lazy" width="720" height="288"><p><b>Dr Hanaa</b>Parenting coach · <a href="#">See it live</a></p></figure>
+          </div>
+
+          <!-- ============ THE PATH ============ -->
+          <p class="eyebrow">Build. Launch. Scale.</p>
+          <h2 id="the-path"><a class="heading-anchor" href="#the-path" aria-hidden="true">#</a>30 days from now, someone could be paying you for what you already know</h2>
+          <p>The exact path from blank page to paying customers, laid out in order so you always know what you’re doing next and never have to work out what comes after it.</p>
+
+          <figure class="wide">
+            <div class="diagram">
+              <div class="phases">
+                <div class="phase"><h4><i>1</i>Build</h4><ol><li>Figure out what to sell</li><li>Identify who to sell to</li><li>Refine your proposition</li><li>Build your funnels</li><li>Draft copy that converts</li></ol></div>
+                <div class="phase"><h4><i>2</i>Launch</h4><ol><li>Refine your launch strategy</li><li>Plan the content that converts</li><li>Set up your funnel</li><li>Get your website built and ready</li><li>Go live</li></ol></div>
+                <div class="phase"><h4><i>3</i>Scale</h4><ol><li>Learn how to sell</li><li>Develop your outreach strategy</li><li>Turn on your lead gen channels</li><li>Start selling in DMs, email and calls</li><li>Review, refine, repeat</li></ol></div>
+              </div>
+            </div>
+            <figcaption><b>Figure 4:</b> The three stages of Pablo Launchpad. Each stage ends in a clear milestone, highlighted in blue.</figcaption>
+          </figure>
+
+          <!-- ============ PROGRAMS ============ -->
+          <p class="eyebrow">The programs</p>
+          <h2 id="programs"><a class="heading-anchor" href="#programs" aria-hidden="true">#</a>The exact playbook I’d hand you if we were sitting next to each other</h2>
+          <p>Bite-sized lessons you can knock out on a lunch break, filmed to be easy to watch, easy to follow and easy to action. First, how you build it. Then, how you scale it.</p>
+
+          <div class="tabs" role="tablist" aria-label="Program stages">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="stage1">Stage one: Build</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="stage2">Stage two: Grow and scale</button>
+          </div>
+          <div class="gallery">
+            <figure class="gallery-panel" id="stage1" style="margin:0">
+              <div class="eval-scroll" style="margin-top:0">
+                <table class="eval-table programs">
+                  <thead><tr><th><span class="t">Program</span></th><th><span class="t">What you learn</span></th><th><span class="t">You walk away with</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><b style="font-weight:500">Digital Product Business</b><span class="s">4 lessons</span></td><td><ul><li>Build a rock-solid business foundation</li><li>Structure your offer</li><li>Set up your core infrastructure</li></ul></td><td><span class="cell second">A clear business and offer to build on</span></td></tr>
+                    <tr><td><b style="font-weight:500">Create Your Digital Products</b><span class="s">10 lessons</span></td><td><ul><li>Create products your audience wants to buy</li><li>Package them into an offer</li><li>Price them as high-value products</li></ul></td><td><span class="cell second">Digital products ready to sell</span></td></tr>
+                    <tr><td><b style="font-weight:500">Money Making Funnels</b><span class="s">5 lessons</span></td><td><ul><li>Landing pages that convert</li><li>Email flows that nurture and sell</li><li>Checkout systems that automate sales</li></ul></td><td><span class="cell second">A funnel that sells for you</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption><b>Stage one:</b> from lead magnet to paid offer, and the funnels that sell it.</figcaption>
+            </figure>
+            <figure class="gallery-panel" id="stage2" style="margin:0" hidden>
+              <div class="eval-scroll" style="margin-top:0">
+                <table class="eval-table programs">
+                  <thead><tr><th><span class="t">Program</span></th><th><span class="t">What you learn</span></th><th><span class="t">You walk away with</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><b style="font-weight:500">Paid Ads</b><span class="s">8 lessons</span></td><td><ul><li>Plan and structure your campaigns</li><li>Warm up cold audiences</li><li>Run and test your creative</li></ul></td><td><span class="cell second">The right people seeing your offer</span></td></tr>
+                    <tr><td><b style="font-weight:500">Sales Calls</b><span class="s">4 lessons</span></td><td><ul><li>Master high-ticket sales calls</li><li>Boost your show-up rate</li><li>Handle objections with confidence</li></ul></td><td><span class="cell second">More calls that turn into clients</span></td></tr>
+                    <tr><td><b style="font-weight:500">Webinars</b><span class="s">5 lessons</span></td><td><ul><li>Build your sign-up page</li><li>Grow attendance and nurture sign-ups</li><li>Use a framework that sells</li></ul></td><td><span class="cell second">Attendees who become buyers</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption><b>Stage two:</b> get in front of more buyers and turn them into sales.</figcaption>
+            </figure>
+          </div>
+
+          <div class="partner-video">
+            <div class="media"><img src="img/walkthroughs.webp" alt="Pablo Walkthroughs inside Pablo Launchpad" width="1600" height="713"></div>
+            <p style="margin-top:1rem"><strong>Plus Pablo Walkthroughs:</strong> step-by-step videos showing you how to launch your digital business on Pablo, from start to finish. Never set up a funnel before? Press play and follow along.</p>
+          </div>
+
+          <!-- ============ AI AGENTS ============ -->
+          <p class="eyebrow">AI agents</p>
+          <h2 id="ai-agents"><a class="heading-anchor" href="#ai-agents" aria-hidden="true">#</a>You’re not starting from a blank page. Ever.</h2>
+          <p>9 Pablo AI agents built into Pablo Launchpad and trained on 10 years of Genflow transcripts, consulting calls, meeting notes and decks. They do the heavy lifting, so you go from idea to launch in days, not months.</p>
+
+          <div class="wide"><div class="agents">
+            <figure class="agent"><div class="media"><img src="img/agents/lead-magnet-generator.webp" alt="Inside the Lead Magnet Generator" loading="lazy"></div><figcaption><b>Agent 1 · Lead Magnet Generator</b>Builds your lead magnet for you.</figcaption></figure>
+            <figure class="agent"><div class="media"><img src="img/agents/lead-magnet-evaluator.webp" alt="Inside the Lead Magnet Evaluator" loading="lazy"></div><figcaption><b>Agent 2 · Lead Magnet Evaluator</b>Scores your lead magnet before you put it out.</figcaption></figure>
+            <figure class="agent"><div class="media"><img src="img/agents/headline-builder.webp" alt="Inside the Headline Builder" loading="lazy"></div><figcaption><b>Agent 3 · Headline Builder</b>Writes headlines that get the click.</figcaption></figure>
+            <figure class="agent"><div class="media"><img src="img/agents/customer-profile-finder.webp" alt="Inside the Customer Profile Finder" loading="lazy"></div><figcaption><b>Agent 4 · Customer Profile Finder</b>Tells you exactly who your buyer is.</figcaption></figure>
+            <figure class="agent"><div class="media"><img src="img/agents/product-builder.webp" alt="Inside the Product Builder" loading="lazy"></div><figcaption><b>Agent 5 · Product Builder</b>Comes up with your offer.</figcaption></figure>
+            <figure class="agent"><div class="media"><img src="img/agents/vsl-script-builder.webp" alt="Inside the VSL Script Builder" loading="lazy"></div><figcaption><b>Agent 6 · VSL Script Builder</b>Writes your video sales script, matched to your situation.</figcaption></figure>
+            <figure class="agent"><div class="media"><img src="img/agents/course-generator.webp" alt="Inside the Topline Course Generator" loading="lazy"></div><figcaption><b>Agent 7 · Topline Course Generator</b>Outlines your whole course for you.</figcaption></figure>
+            <figure class="agent"><div class="media"><img src="img/agents/landing-page-copy.webp" alt="Inside the Landing Page Copy Generator" loading="lazy"></div><figcaption><b>Agent 8 · Landing Page Copy Generator</b>Writes your landing page copy.</figcaption></figure>
+            <figure class="agent"><div class="media"><img src="img/agents/email-copy.webp" alt="Inside the Email Copy Generator" loading="lazy"></div><figcaption><b>Agent 9 · Email Copy Generator</b>Writes your emails for you.</figcaption></figure>
+          </div></div>
+
+          <h3 id="different"><a class="heading-anchor" href="#different" aria-hidden="true">#</a>“But how is it different from ChatGPT?”</h3>
+          <p>Generic AI pulls from Reddit threads, scraped websites and random books. Ours is trained on what has actually worked for our clients. Ask both for a lead magnet idea:</p>
+          <div class="compare">
+            <div><p class="who">ChatGPT tells you</p><blockquote>“Create a 7-Day Quick-Start Guide that helps your ideal customer achieve one specific result in 7 days.”</blockquote></div>
+            <div class="ours"><p class="who">Pablo AI agents tell you</p><blockquote>“The Confident Leader Starter Plan: 7 days to stop feeling overwhelmed.”</blockquote></div>
+          </div>
+
+          <div class="button-group"><a class="btn primary" href="#pricing">Join Pablo Launchpad</a></div>
+          <p class="price-line">$99 a month. Cancel anytime.</p>
+
+          <!-- ============ SUPPORT ============ -->
+          <p class="eyebrow">Live support</p>
+          <h2 id="support"><a class="heading-anchor" href="#support" aria-hidden="true">#</a>The part nobody else gives you: a team that shows up</h2>
+          <p>4 live calls a week, spread across the week so there’s always one in your time zone. Join for 10 minutes or the full session, as often as you like.</p>
+
+          <div class="tabs" role="tablist" aria-label="Live calls">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="call1">Growth Lab</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="call2">Tech Workshop</button>
+          </div>
+          <div class="gallery">
+            <div class="gallery-panel" id="call1">
+              <figure style="margin:0 0 1.2rem">
+                <div class="call-shots">
+                  <div class="media"><img src="img/calls/growthlab.webp" alt="A Growth Lab call reviewing a member's offer" width="1400" height="700"></div>
+                  <div class="media"><img src="img/growth-lab.webp" alt="Reviewing a member's page on a Growth Lab call" width="1200" height="502"></div>
+                </div>
+                <figcaption><b>Strategy and feedback:</b> members’ offers and pages reviewed live on Growth Lab calls.</figcaption>
+              </figure>
+              <p><strong>Growth Lab: someone reviews your actual work.</strong> Bring your offer, your page or your emails. Our team opens it live and tells you exactly what to change.</p>
+              <div class="schedule">
+                <div><b>Mondays</b><span>12pm ET · 5pm UK · US-friendly</span></div>
+                <div><b>Wednesdays</b><span>6am ET · 11am UK · UK, Asia and AU</span></div>
+              </div>
+              <ul>
+                <li><strong>Not sure what your offer should be?</strong> Leave with a clear direction.</li>
+                <li><strong>Unsure how to engage your audience?</strong> Get your emails and funnel reviewed.</li>
+                <li><strong>Your page isn’t converting?</strong> Fix it the same day.</li>
+              </ul>
+            </div>
+            <div class="gallery-panel" id="call2" hidden>
+              <figure style="margin:0 0 1.2rem">
+                <div class="call-shots">
+                  <div class="media"><img src="img/calls/techworkshop.webp" alt="A Tech Workshop call in the Pablo page builder" width="1400" height="700"></div>
+                  <div class="media"><img src="img/tech-workshop-1.webp" alt="Setting up an AI coach in Pablo on a Tech Workshop call" width="1200" height="561"></div>
+                  <div class="media"><img src="img/tech-workshop-2.webp" alt="Adding custom code in Pablo on a Tech Workshop call" width="1200" height="491"></div>
+                </div>
+                <figcaption><b>Technical support:</b> building pages, setting up AI coaches and adding custom code live with the Pablo team.</figcaption>
+              </figure>
+              <p><strong>Tech Workshop: stuck on the tech? We fix it with you.</strong> Live technical support from the Pablo team. Bring whatever you’re stuck on and work through it with us.</p>
+              <div class="schedule">
+                <div><b>Tuesdays</b><span>6am ET · 11am UK · UK, Asia and AU</span></div>
+                <div><b>Thursdays</b><span>12pm ET · 5pm UK · US-friendly</span></div>
+              </div>
+              <ul>
+                <li><strong>Connecting your domain.</strong> Our team walks you through it live, step by step.</li>
+                <li><strong>Funnels, checkout and emails.</strong> The team checks your setup and makes sure it all works before you launch.</li>
+                <li><strong>The best back end setup.</strong> Best practice that also gives your customers a smooth experience.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p><span class="lead">Discord community.</span> Our team is in the Discord every single day. Ask questions, troubleshoot fast and learn from people launching right now.</p>
+          <p><span class="lead">Onboarding call.</span> Start with a live onboarding call. We walk you through Pablo and Launchpad, show you where to start and answer your questions.</p>
+          <p><span class="lead">Every call recorded.</span> Can’t make it? Every Growth Lab and Tech Workshop is recorded and waiting for you inside Pablo Launchpad.</p>
+
+          <!-- ============ BONUSES ============ -->
+          <p class="eyebrow">Bonus</p>
+          <h2 id="bonuses"><a class="heading-anchor" href="#bonuses" aria-hidden="true">#</a>Plus 6 bonuses to help you launch</h2>
+          <p>Five launch training modules on getting leads, creating content and selling, plus Ask Shan AI. All included free when you join.</p>
+          <h4>Outreach Playbook</h4>
+          <p>The exact DM and outreach system our team uses to generate millions in pipeline. Step-by-step DM frameworks, cold and warm scripts, and how to follow up without being pushy.</p>
+          <h4>Sell through ManyChat</h4>
+          <p>How to bring leads in from your content, with the exact DM flows and calls to action behind 500k+ leads for Creator College.</p>
+          <h4>Short Form Content Playbook</h4>
+          <p>Hooks, retention, edits and captions, plus a full breakdown for filming, editing, batching and publishing.</p>
+          <h4>Content That Sells</h4>
+          <p>The four missions content funnel that attracts, nurtures, positions and converts. Reels, carousels and stories that sell.</p>
+          <h4>Sell with DMs</h4>
+          <p>Sell in your DMs without feeling salesy: messages that build trust, qualifying leads, closing and handling objections.</p>
+          <h4>Ask Shan AI</h4>
+          <p>We’ve taken 10 years of Shan’s transcripts, decks, meeting notes and consulting calls and built an AI you can ask anything, any time. Offers, business, how to make sales and more. Like having Shan next to you for the big decisions.</p>
+
+          <!-- ============ INCLUDED ============ -->
+          <p class="eyebrow">What’s included</p>
+          <h2 id="included"><a class="heading-anchor" href="#included" aria-hidden="true">#</a>Everything you get the second you’re in</h2>
+          <p>A platform to run your entire backend, with the training, AI and support built in.</p>
+          <div class="eval-scroll wide">
+            <table class="eval-table wins">
+              <tbody>
+                <tr class="group"><td>Core tools, training and support<span class="s">7 items · everything to build, launch and scale</span></td><td></td></tr>
+                <tr><td>Pablo software</td><td>Your whole backend: pages, funnels, products, payments, email and automations.</td></tr>
+                <tr><td>6 core programs + Pablo Walkthroughs</td><td>Build, then grow and scale, with step-by-step videos for setting it all up on Pablo.</td></tr>
+                <tr><td>9 Pablo AI agents</td><td>From finding your buyer to outlining your course.</td></tr>
+                <tr><td>2 Growth Lab calls a week</td><td>Live strategy and feedback on your offer, funnel and pages.</td></tr>
+                <tr><td>2 Tech Workshop calls a week</td><td>Live technical support from the Pablo team.</td></tr>
+                <tr><td>Onboarding call</td><td>Get set up and know exactly where to start.</td></tr>
+                <tr><td>Daily community on Discord</td><td>Our team is in there every day.</td></tr>
+                <tr class="group"><td>Included free<span class="s">+6 bonuses, at no extra cost</span></td><td></td></tr>
+                <tr><td>Outreach Playbook</td><td>DM frameworks and scripts our team uses.</td></tr>
+                <tr><td>Sell through ManyChat</td><td>Turn your content into leads on autopilot.</td></tr>
+                <tr><td>Short Form Content Playbook</td><td>Hooks, retention, edits and captions.</td></tr>
+                <tr><td>Content That Sells</td><td>Content that attracts, nurtures and converts.</td></tr>
+                <tr><td>Sell with DMs</td><td>Close in your DMs without feeling salesy.</td></tr>
+                <tr><td>Ask Shan AI</td><td>10 years of Shan’s thinking, on call any time.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ============ PRICING ============ -->
+          <p class="eyebrow">Join today</p>
+          <h2 id="pricing"><a class="heading-anchor" href="#pricing" aria-hidden="true">#</a>Everything in one place, for less than you’d pay for the tools alone</h2>
+          <p>Most programs charge you a price, then expect you to pay for a page builder, a course platform and email software on top. This includes all of it.</p>
+
+          <div class="price">
+            <img class="brand-logo-img" src="img/logo-white.png" alt="Pablo Launchpad" style="height:32px;margin-bottom:1rem">
+            <b>$99</b><span>/ month</span>
+            <p>Everything to build, launch and scale your digital product business.</p>
+          </div>
+          <ul>
+            <li>Pablo software, your whole backend</li>
+            <li>6 programs plus Pablo Walkthroughs</li>
+            <li>5 launch training modules (bonus)</li>
+            <li>10 Pablo AI agents, including Ask Shan AI</li>
+            <li>4 live calls every week</li>
+            <li><mark>0% transaction fees, forever</mark></li>
+            <li>Price locked in for as long as you stay subscribed</li>
+          </ul>
+          <div class="button-group"><a class="btn primary" href="#">Join Pablo Launchpad</a></div>
+          <p class="price-line">Create your account, complete payment, and you’re in today. Cancel anytime.</p>
+          <p class="summary">Customers you need to cover Pablo: one. Everything after your first customer is profit.</p>
+
+          <h3 id="after-you-join"><a class="heading-anchor" href="#after-you-join" aria-hidden="true">#</a>What happens after you join</h3>
+          <ul class="timeline">
+            <li><b>Straight away</b>Access to Pablo, Pablo Launchpad and the Discord community.</li>
+            <li><b>Your first week</b>Join your onboarding call and get set up.</li>
+            <li><b>Start here</b>Pablo Walkthroughs take you through launching your first funnel.</li>
+            <li><b>Every week</b>Bring your work to Growth Lab and your tech questions to Tech Workshop.</li>
+          </ul>
+
+          <!-- ============ FAQ ============ -->
+          <p class="eyebrow">FAQs</p>
+          <h2 id="faqs"><a class="heading-anchor" href="#faqs" aria-hidden="true">#</a>Frequently asked questions</h2>
+          <div class="faq">
+            <details><summary>I’m a complete beginner. Is Pablo Launchpad actually for me?</summary><p>Yes. Most people who join don’t have an offer yet. Our programs and AI agents help you find it, Pablo Walkthroughs show you every step of the setup, and Pablo is where you build it.</p></details>
+            <details><summary>I don’t have a following. Do I need an audience first?</summary><p>No. People in our community have made first sales and booked calls off a few hundred followers. You only need one customer to cover Pablo, and the system you build keeps bringing more in.</p></details>
+            <details><summary>I’ve got a full-time job or I’m fully booked with clients. Where will I find the time?</summary><p>Most of our members build around a job, kids or both. Pablo Walkthroughs and our AI agents do the heavy lifting, and every live call is recorded so you can catch up when it suits you.</p></details>
+            <details><summary>What level of support am I actually getting?</summary><p>4 live calls a week (2 Growth Lab for strategy, 2 Tech Workshop for tech), an onboarding call when you join, and a Discord community our team is in every day. You’re never left alone with a course.</p></details>
+            <details><summary>I already use another platform. Can I move over?</summary><p>Yes. Funnels, courses, email, community and automations all live in Pablo, so you swap several logins and bills for one. Our team helps you move over, and Tech Workshop is there twice a week if you get stuck.</p></details>
+            <details><summary>Will it look like my brand or Pablo’s?</summary><p>Yours. Pablo is fully white-labelled: your funnels, checkout, customer platform and emails all carry your brand.</p></details>
+            <details><summary>What if the price goes up later?</summary><p>Your price is locked in for as long as you stay subscribed.</p></details>
+            <details><summary>I’ve bought courses before and never finished them. Why is this different?</summary><p>Most people have courses with bits and pieces. Pablo Launchpad gives you one system, the software to run it on, and a team on live calls every week to help you actually do it.</p></details>
+            <details><summary>I don’t know what to charge.</summary><p>There’s a method for that, and we teach it in Create Your Digital Products.</p></details>
+            <details><summary>I have offers but they’re not selling.</summary><p>Most people build the product first. We start with the lead magnet that finds and tests the buyer.</p></details>
+            <details><summary>Are calls recorded?</summary><p>Yes. Every Growth Lab and Tech Workshop is recorded and waiting for you inside Pablo Launchpad.</p></details>
+            <details><summary>Can I cancel?</summary><p>Yes, cancel anytime.</p></details>
+          </div>
+
+          <!-- ============ CLOSING ============ -->
+          <div class="closing">
+            <img class="brand-logo-img" src="img/logo-white.png" alt="Pablo Launchpad" style="height:32px">
+            <h2 id="closing">Someone is going to fill this gap. It might as well be you.</h2>
+            <p>The software, the programs, the AI agents and a team on live calls every week, for $99 a month.</p>
+            <div class="button-group"><a class="btn primary" href="#">Join Pablo Launchpad</a></div>
+            <p class="price-line">Cancel anytime. Your price is locked in while you stay subscribed.</p>
+          </div>
+
+          <div class="disclaimer"><p>Results shown are from individual members and are not typical or guaranteed. Your results depend on your offer, audience and effort.</p></div>
+          <section class="footnotes" aria-label="Legal"><p>Legal: <a href="#">Terms and Conditions</a></p></section>
+
+          <nav class="post-nav" aria-label="Page">
+            <span></span><a class="center" href="#top" id="to-top">back to top</a><span></span>
+          </nav>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <div class="footer-column"><h4>Launchpad</h4><ul><li><a href="#software">Software</a></li><li><a href="#programs">Programs</a></li><li><a href="#ai-agents">AI agents</a></li><li><a href="#support">Live support</a></li></ul></div>
+      <div class="footer-column"><h4>Join</h4><ul><li><a href="#included">What’s included</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faqs">FAQs</a></li></ul></div>
+      <div class="footer-column"><h4>Community</h4><ul><li><a href="#community-wins">Member results</a></li><li><a href="#live-on-pablo">Live on Pablo</a></li><li><a href="#">Discord</a></li></ul></div>
+      <div class="footer-column"><h4>Legal</h4><ul><li><a href="#">Terms and Conditions</a></li><li><a href="#">Privacy</a></li></ul></div>
+      <div class="footer-column"><h4>Company</h4><ul><li><a href="#genflow">Genflow</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© 2026 Pablo.ai. All rights reserved.</div>
+  </footer>
+
+  <script src="/style/edge-dots.js" defer></script>
+  <script>
+    // Header beim Runterscrollen ausblenden
+    (() => { const h = document.getElementById('site-header'); let last = scrollY;
+      addEventListener('scroll', () => { const y = scrollY; h.classList.toggle('is-hidden', y > last && y > 120); last = y; }, { passive: true }); })();
+    // Mobil-Menü
+    (() => { const b = document.getElementById('menu-toggle'), m = document.getElementById('mobile-menu');
+      b.addEventListener('click', () => { const open = m.hidden; m.hidden = !open; b.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; });
+      m.addEventListener('click', e => { if (e.target.closest('a')) { m.hidden = true; b.setAttribute('aria-expanded', false); document.body.style.overflow = ''; } }); })();
+    // Einblenden + Rangliste
+    (() => { const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target;
+        if (el.classList.contains('reveal')) el.classList.add('is-visible');
+        if (el.id === 'leaderboard') { el.classList.remove('reveal-pending'); el.classList.add('revealed'); }
+        io.unobserve(el); }), { threshold: .2 });
+      document.querySelectorAll('.reveal, #leaderboard').forEach(el => io.observe(el)); })();
+    // Tabs (pro Gruppe)
+    document.querySelectorAll('.tabs').forEach(group => {
+      const tabs = [...group.querySelectorAll('.tab')];
+      tabs.forEach((t, i) => t.addEventListener('click', () => tabs.forEach((x, k) => {
+        x.setAttribute('aria-selected', k === i); document.getElementById(x.getAttribute('aria-controls')).hidden = k !== i; })));
+    });
+    // Alle Mitglieder zeigen
+    (() => { const t = document.getElementById('wins'), b = document.getElementById('wins-toggle');
+      b.addEventListener('click', () => { const on = t.classList.toggle('show-all'); b.textContent = on ? 'Show fewer' : 'See all 24 members'; }); })();
+    // Inhaltsverzeichnis: wandernder Punkt
+    (() => { const toc = document.getElementById('toc'), marker = toc.querySelector('.toc-marker');
+      const links = [...toc.querySelectorAll('a')], targets = links.map(a => document.querySelector(a.hash)).filter(Boolean);
+      const update = () => { let active = null;
+        for (const t of targets) if (t.getBoundingClientRect().top < innerHeight * 0.3) active = t;
+        links.forEach(a => a.classList.toggle('is-active', !!active && a.hash === '#' + active.id));
+        const a = active && links.find(l => l.hash === '#' + active.id);
+        toc.classList.toggle('has-marker', !!a);
+        if (a) { const r = a.getBoundingClientRect(), tr = toc.getBoundingClientRect(); marker.style.setProperty('--y', (r.top - tr.top + r.height / 2 - 2) + 'px'); } };
+      addEventListener('scroll', update, { passive: true }); update(); })();
+    document.getElementById('to-top').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  </script>
+</body>
+</html>
